@@ -3617,7 +3617,7 @@ export default function Davora() {
                       <div className="chat-menu-dim" onClick={() => setProjectSectionOpen(false)} />
                       <div className="chat-menu-popover" role="menu" style={{ top: projectPopoverTop }}>
                         <button className="chat-menu-item chat-menu-item-lg chat-menu-popover-header" onClick={() => setProjectSectionOpen(false)}>
-                          <Folder size={20} />
+                          <FolderPlus size={20} />
                           <span>Add to project</span>
                           <ChevronUp size={18} className="chat-menu-chevron" />
                         </button>
