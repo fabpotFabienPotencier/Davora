@@ -14,7 +14,7 @@ import {
   VenetianMask, Pin, MoreHorizontal, MoreVertical, CalendarClock, AtSign, TriangleAlert, Ghost,
   Terminal, BrainCircuit, SearchCheck, FileClock, Link, Plus, Telescope, Image, Fingerprint, Lock,
   Bell, Grid, CreditCard, HardDrive, Users, UserPlus, Key, FolderPlus, Link2, Link2Off, Type, LogOut,
-  FileText, FileCode, FileSpreadsheet, Camera, Palette
+  FileText, FileCode, FileSpreadsheet, Camera, Palette, Info
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -4520,8 +4520,9 @@ export default function Davora() {
           <div className={`settings-modal-content mobile-view-${mobileSettingsView}`} onClick={e => e.stopPropagation()}>
             <div className="settings-sidebar">
               <div className="settings-sidebar-header hide-on-desktop">
+                <button className="icon-action-btn" aria-label="Close settings" onClick={() => { setShowSettings(false); setMobileSettingsView('menu'); }}><ChevronLeft size={26} /></button>
                 <h2>Settings</h2>
-                <button className="icon-action-btn" onClick={() => { setShowSettings(false); setMobileSettingsView('menu'); }}><X size={20} /></button>
+                <button className="icon-action-btn" aria-label="Privacy info" onClick={() => window.open('/privacy', '_blank')}><Info size={22} /></button>
               </div>
               <div className="settings-profile-header">
                 <div className="settings-profile-edit-wrap">
@@ -4540,28 +4541,47 @@ export default function Davora() {
                 </div>
               </div>
               <div className="settings-nav">
-                <div className="settings-nav-group">
-                  <button className="settings-nav-btn settings-order-personalization" onClick={() => { setSettingsTab('Personalization'); setMobileSettingsView('pane'); }}><Smile size={24} strokeWidth={2.2} /> Personalization<ChevronRight size={16} className="settings-nav-chevron" /></button>
-                  <button className="settings-nav-btn settings-order-voice" onClick={() => { setSettingsTab('Voice'); setMobileSettingsView('pane'); }}><Mic size={24} strokeWidth={2.2} /> Voice<ChevronRight size={16} className="settings-nav-chevron" /></button>
-                  <button className="settings-nav-btn settings-order-tasks" onClick={() => { setSettingsTab('Tasks'); setMobileSettingsView('pane'); }}><Activity size={24} strokeWidth={2.2} /> Scheduled Tasks<ChevronRight size={16} className="settings-nav-chevron" /></button>
-                </div>
-                <div className="settings-nav-group">
-                  <button className="settings-nav-btn settings-order-account" onClick={() => { setSettingsTab('Account'); setMobileSettingsView('pane'); }}><User size={24} strokeWidth={2.2} /> Account<ChevronRight size={16} className="settings-nav-chevron" /></button>
-                  <button className="settings-nav-btn settings-order-billing" onClick={() => { setSettingsTab('Billing'); setMobileSettingsView('pane'); }}><CreditCard size={24} strokeWidth={2.2} /> Billing<ChevronRight size={16} className="settings-nav-chevron" /></button>
+                <div className="settings-nav-group settings-nav-account-group">
+                  <button className="settings-nav-btn settings-order-account settings-account-btn" onClick={() => { setSettingsTab('Account'); setMobileSettingsView('pane'); }}>
+                    <span className="settings-account-avatar">{prefs.profilePictureUrl ? <img src={prefs.profilePictureUrl} alt="" /> : <span className="settings-account-initials">{(userEmail || 'DV').slice(0, 2).toUpperCase()}</span>}</span>
+                    Account
+                    <span className="settings-nav-value">{prefs.nickname || (userEmail ? userEmail.split('@')[0] : '')}</span>
+                    <ChevronRight size={16} className="settings-nav-chevron" />
+                  </button>
+                  {subscriptionPlan === 'Davora Free' && (
+                    <button className="settings-nav-btn settings-upgrade-row" onClick={() => { setSettingsTab('Billing'); setMobileSettingsView('pane'); }}>
+                      <Sparkles size={24} strokeWidth={2.2} />
+                      Upgrade to Davora Premium
+                      <ChevronRight size={16} className="settings-nav-chevron" />
+                    </button>
+                  )}
+                  <button className={`settings-nav-btn settings-order-billing${subscriptionPlan === 'Davora Free' ? ' settings-billing-mobile-hidden' : ''}`} onClick={() => { setSettingsTab('Billing'); setMobileSettingsView('pane'); }}><CreditCard size={24} strokeWidth={2.2} /> Billing<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-trusted" onClick={() => { setSettingsTab('Trusted contact'); setMobileSettingsView('pane'); }}><UserPlus size={24} strokeWidth={2.2} /> Trusted contact<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-parental" onClick={() => { setSettingsTab('Parental controls'); setMobileSettingsView('pane'); }}><Users size={24} strokeWidth={2.2} /> Parental controls<ChevronRight size={16} className="settings-nav-chevron" /></button>
                 </div>
-                <div className="settings-nav-group settings-appearance-group">
-                  <button className="settings-nav-btn settings-appearance-trigger" onClick={() => setSettingsAppearanceOpen(v => !v)} aria-expanded={settingsAppearanceOpen}><Sun size={24} strokeWidth={2.2} /> Appearance <span className="settings-nav-value">{prefs.theme === 'light' ? 'Light' : prefs.theme === 'amoled' ? 'OLED' : 'Dark'}</span><ChevronDown size={18} className="dropdown-chevron" /></button>
-                  {settingsAppearanceOpen && <div className="settings-inline-options">{[{label:'Light',value:'light'},{label:'Dark',value:'dark'},{label:'OLED',value:'amoled'}].map(option => <button key={option.value} className={prefs.theme === option.value ? 'selected' : ''} onClick={() => setPrefs(prev => ({...prev, theme: option.value}))}>{option.label}</button>)}</div>}
-                  <button className="settings-nav-btn settings-accent-trigger" onClick={() => setSettingsAccentOpen(v => !v)} aria-expanded={settingsAccentOpen}><Palette size={24} strokeWidth={2.2} /> Accent color <span className="settings-nav-value">{(prefs.accentColor || 'default').replace(/^./, c => c.toUpperCase())}</span><ChevronDown size={18} className="dropdown-chevron" /></button>
-                  {settingsAccentOpen && <div className="settings-accent-options">{[{label:'Default',value:'default',color:'currentColor'},{label:'Blue',value:'blue',color:'#3b82f6'},{label:'Green',value:'green',color:'#22c55e'},{label:'Purple',value:'purple',color:'#a855f7'},{label:'Orange',value:'orange',color:'#f97316'},{label:'Pink',value:'pink',color:'#ec4899'}].map(option => <button key={option.value} aria-label={option.label} title={option.label} className={(prefs.accentColor || 'default') === option.value ? 'selected' : ''} onClick={() => setPrefs(prev => ({...prev, accentColor: option.value}))}><span style={{background:option.color}} />{option.label}</button>)}</div>}
+                <div className="settings-nav-group settings-customize-group">
+                  <button className="settings-nav-btn settings-order-personalization settings-customize-btn" onClick={() => { setSettingsTab('Personalization'); setMobileSettingsView('pane'); }}>
+                    <Smile size={24} strokeWidth={2.2} />
+                    <span className="settings-nav-label">Personalization</span>
+                    <span className="settings-customize-text">Customize Davora<span className="settings-customize-sub">Personality, memory and more</span></span>
+                    <ChevronRight size={16} className="settings-nav-chevron" />
+                  </button>
                 </div>
                 <div className="settings-nav-group">
                   <button className="settings-nav-btn settings-order-general" onClick={() => { setSettingsTab('General'); setMobileSettingsView('pane'); }}><Settings size={24} strokeWidth={2.2} /> General<ChevronRight size={16} className="settings-nav-chevron" /></button>
+                  <button className="settings-nav-btn settings-order-voice" onClick={() => { setSettingsTab('Voice'); setMobileSettingsView('pane'); }}><Mic size={24} strokeWidth={2.2} /> Voice<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-notifications" onClick={() => { setSettingsTab('Notifications'); setMobileSettingsView('pane'); }}><Bell size={24} strokeWidth={2.2} /> Notifications<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-safety" onClick={() => { setSettingsTab('Safety'); setMobileSettingsView('pane'); }}><Shield size={24} strokeWidth={2.2} /> Safety<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-security" onClick={() => { setSettingsTab('Security'); setMobileSettingsView('pane'); }}><Settings size={24} strokeWidth={2.2} /> Security and login<ChevronRight size={16} className="settings-nav-chevron" /></button>
+                </div>
+                <div className="settings-nav-group settings-appearance-group">
+                  <button className="settings-nav-btn settings-appearance-trigger" onClick={() => { setSettingsAppearanceOpen(v => !v); setSettingsAccentOpen(false); }} aria-expanded={settingsAppearanceOpen}><Sun size={24} strokeWidth={2.2} /> Appearance <span className="settings-nav-value">{prefs.theme === 'light' ? 'Light' : prefs.theme === 'amoled' ? 'OLED' : 'Dark'}</span><ChevronDown size={18} className="dropdown-chevron" /></button>
+                  {settingsAppearanceOpen && <div className="settings-inline-options">{[{label:'Light',value:'light'},{label:'Dark',value:'dark'},{label:'OLED',value:'amoled'}].map(option => <button key={option.value} className={prefs.theme === option.value ? 'selected' : ''} onClick={() => setPrefs(prev => ({...prev, theme: option.value}))}>{option.label}</button>)}</div>}
+                  <button className="settings-nav-btn settings-accent-trigger" onClick={() => { setSettingsAccentOpen(v => !v); setSettingsAppearanceOpen(false); }} aria-expanded={settingsAccentOpen}><Palette size={24} strokeWidth={2.2} /> Accent color <span className="settings-nav-value"><span className="accent-value-dot" style={{ background: {default:'#ffffff', blue:'#3b82f6', green:'#22c55e', purple:'#a855f7', orange:'#f97316', pink:'#ec4899'}[prefs.accentColor || 'default'] }} />{(prefs.accentColor || 'default').replace(/^./, c => c.toUpperCase())}</span><ChevronDown size={18} className="dropdown-chevron" /></button>
+                  {settingsAccentOpen && <div className="settings-accent-options">{[{label:'Default',value:'default',color:'currentColor'},{label:'Blue',value:'blue',color:'#3b82f6'},{label:'Green',value:'green',color:'#22c55e'},{label:'Purple',value:'purple',color:'#a855f7'},{label:'Orange',value:'orange',color:'#f97316'},{label:'Pink',value:'pink',color:'#ec4899'}].map(option => <button key={option.value} aria-label={option.label} title={option.label} className={(prefs.accentColor || 'default') === option.value ? 'selected' : ''} onClick={() => setPrefs(prev => ({...prev, accentColor: option.value}))}><span style={{background:option.color}} />{option.label}</button>)}</div>}
+                </div>
+                <div className="settings-nav-group">
+                  <button className="settings-nav-btn settings-order-tasks" onClick={() => { setSettingsTab('Tasks'); setMobileSettingsView('pane'); }}><Activity size={24} strokeWidth={2.2} /> Scheduled Tasks<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-storage" onClick={() => { setSettingsTab('Storage'); setMobileSettingsView('pane'); }}><HardDrive size={24} strokeWidth={2.2} /> Storage<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-reports" onClick={() => { setSettingsTab('Reports'); setMobileSettingsView('pane'); }}><Shield size={24} strokeWidth={2.2} /> Bug Reports<ChevronRight size={16} className="settings-nav-chevron" /></button>
                   <button className="settings-nav-btn settings-order-developer" onClick={() => { setSettingsTab('Developer'); setMobileSettingsView('pane'); }}><Key size={24} strokeWidth={2.2} /> Developer keys<ChevronRight size={16} className="settings-nav-chevron" /></button>

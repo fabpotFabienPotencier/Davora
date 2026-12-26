@@ -4341,34 +4341,90 @@ body.light-theme .pp-icon-btn.pp-danger {
 
 
 
-/* Mobile settings refresh — scoped to phone widths to preserve desktop layout. */
+/* Mobile-only settings elements (Account avatar, Upgrade row, Customize text) — hidden on desktop, re-shown in the mobile block below. */
+.settings-account-avatar, .settings-upgrade-row, .settings-customize-text { display: none !important; }
+
+/* Mobile settings refresh — ChatGPT-style settings menu (scoped to phone widths). */
 @media (max-width: 768px) {
-  .settings-sidebar { min-height: 0; }
-  .settings-nav { flex-shrink: 0; padding: 12px 16px 16px; gap: 16px; }
-  .settings-nav-group { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #262626; }
-  body.amoled-theme .settings-nav-group { background: #1a1a1a; }
-  body.light-theme .settings-nav-group { background: #f2f2f2; }
-  .settings-nav-btn { position: relative; min-height: 56px; padding: 12px 16px; border-radius: 0; opacity: 1; font-size: 1.08rem; font-weight: 500; color: var(--text-primary); gap: 16px; }
+  .settings-sidebar { min-height: 0; background: #000; }
+  body.amoled-theme .settings-sidebar { background: #000; }
+  body.light-theme .settings-sidebar { background: #f7f7f7; }
+  .settings-modal-content { background: #000; }
+  .settings-modal-content .settings-body { background: #000; }
+  body.light-theme .settings-modal-content, body.light-theme .settings-modal-content .settings-body { background: #f7f7f7; }
+
+  /* The big centered profile header is replaced by the Account row inside the first card. */
+  .settings-profile-header { display: none !important; }
+
+  .settings-nav { flex-shrink: 0; padding: 8px 12px 16px; gap: 14px; touch-action: pan-y; }
+  .settings-nav-group { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #1f1f1f; border: none; }
+  body.amoled-theme .settings-nav-group { background: #161616; }
+  body.light-theme .settings-nav-group { background: #ffffff; }
+
+  .settings-nav-btn { position: relative; min-height: 56px; padding: 10px 16px; border-radius: 0; opacity: 1; font-size: 1.02rem; font-weight: 400; color: var(--text-primary); gap: 14px; transition: background 0.12s ease; }
   .settings-nav-group > .settings-nav-btn + .settings-nav-btn,
-  .settings-nav-group > .settings-inline-options + .settings-nav-btn { border-top: 1px solid var(--border-color); }
-  .settings-nav-btn:hover, .settings-nav-btn:active, .settings-nav-btn.active { background: transparent; opacity: 1; }
+  .settings-nav-group > .settings-inline-options + .settings-nav-btn { border-top: 1px solid rgba(255,255,255,0.08); }
+  body.light-theme .settings-nav-group > .settings-nav-btn + .settings-nav-btn,
+  body.light-theme .settings-nav-group > .settings-inline-options + .settings-nav-btn { border-top: 1px solid rgba(0,0,0,0.08); }
+  .settings-nav-btn:hover, .settings-nav-btn:active, .settings-nav-btn.active { background: rgba(255,255,255,0.045); opacity: 1; }
+  body.light-theme .settings-nav-btn:hover, body.light-theme .settings-nav-btn:active, body.light-theme .settings-nav-btn.active { background: rgba(0,0,0,0.045); }
   .settings-nav-btn::after { content: none !important; display: none !important; }
-  .settings-nav-btn svg { width: 24px; height: 24px; stroke-width: 2.2; }
-  .settings-nav-value { margin-left: auto; color: var(--text-secondary); font-size: .95rem; }
+  .settings-nav-btn svg { width: 22px; height: 22px; stroke-width: 2; flex-shrink: 0; }
+
+  /* Value (right-aligned gray text) + chevron spacing */
+  .settings-nav-value { margin-left: auto; color: #A0A0A0; font-size: .98rem; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
+  .settings-nav-btn .settings-nav-value + .settings-nav-chevron { margin-left: 8px; }
+
+  /* Account row: avatar + name, ChatGPT style */
+  .settings-account-avatar { display: flex !important; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex-shrink: 0; align-items: center; justify-content: center; }
+  .settings-account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .settings-account-initials { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 600; color: #fff; background: linear-gradient(135deg, #f6c356, #e8912d); }
+
+  /* Upgrade row (blue, sparkle icon) */
+  .settings-upgrade-row { display: flex !important; color: #4d8ef7; }
+  .settings-upgrade-row svg { color: #4d8ef7; }
+  .settings-billing-mobile-hidden { display: none !important; }
+
+  /* Customize Davora card */
+  .settings-order-personalization .settings-nav-label { display: none; }
+  .settings-customize-text { display: flex !important; flex-direction: column; gap: 3px; min-width: 0; text-align: left; }
+  .settings-customize-sub { font-size: .84rem; color: #A0A0A0; line-height: 1.35; }
+
   .settings-profile-header { padding: 20px 16px 12px; display: flex; justify-content: center; }
   .settings-profile-button { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; background: transparent; border: 0; color: var(--text-primary); min-height: 44px; cursor: pointer; }
   .settings-profile-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: flex; align-items: center; justify-content: center; }
   .settings-profile-initials { background: var(--user-avatar-bg, #f87171); color: white; font-size: 1.5rem; font-weight: 600; }
   .settings-profile-name { font-size: 1.08rem; font-weight: 600; }
   .settings-profile-email { font-size: .88rem; color: var(--text-secondary); }
-  .settings-search-pill { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 12; display: flex; align-items: center; gap: 10px; margin: auto 16px 12px; padding: 0 14px; min-height: 52px; border-radius: 28px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-secondary); }
+
+  .settings-search-pill { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 12; display: flex; align-items: center; gap: 10px; margin: auto 12px 12px; padding: 0 16px; min-height: 52px; border-radius: 26px; background: #1f1f1f; border: none; color: #9a9a9a; box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+  body.light-theme .settings-search-pill { background: #ececec; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
   .settings-search-pill input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font-size: 16px; }
   .settings-search-clear { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--text-primary); display: grid; place-items: center; }
-  .settings-inline-options, .settings-accent-options { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-top: 1px solid var(--border-color); }
-  .settings-inline-options button, .settings-accent-options button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 14px; color: var(--text-primary); background: transparent; }
-  .settings-inline-options button.selected, .settings-accent-options button.selected { background: var(--surface-bg); border-color: var(--text-primary); }
-  .settings-accent-options button { display: flex; align-items: center; gap: 8px; }
-  .settings-accent-options button span { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--border-color); }
+  .settings-inline-options, .settings-accent-options {
+    position: absolute; top: 50px; right: 10px; left: auto;
+    width: 232px; max-width: calc(100% - 20px);
+    display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0;
+    padding: 6px; border-top: none;
+    border-radius: 18px; background: #2a2a2a; border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.65);
+    z-index: 40;
+  }
+  .settings-accent-options { top: 106px; }  /* Let the popover escape the card's rounded clipping while open */
+  .settings-appearance-group { position: relative; }
+  .settings-appearance-group:has(.settings-inline-options),
+  .settings-appearance-group:has(.settings-accent-options) { overflow: visible; }
+  body.light-theme .settings-inline-options, body.light-theme .settings-accent-options { background: #ffffff; border-color: rgba(0,0,0,0.08); box-shadow: 0 18px 44px rgba(0,0,0,0.18); }
+  .settings-inline-options button, .settings-accent-options button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: none; border-radius: 12px; font-size: 1.02rem; color: var(--text-primary); background: transparent; }
+  .settings-inline-options button.selected, .settings-accent-options button.selected { background: transparent; border: none; }
+  .settings-inline-options button.selected::after, .settings-accent-options button.selected::after { content: '✓'; margin-left: auto; font-size: 1.15rem; color: var(--text-primary); font-weight: 600; }
+  .settings-accent-options button span { width: 18px; height: 18px; border-radius: 50%; border: none; flex-shrink: 0; }
+  /* Colored dot next to the accent value in the trigger row */
+  .accent-value-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 8px; vertical-align: -1px; }
+  /* Chevron flips up while its dropdown is open */
+  .dropdown-chevron { transition: transform 0.15s ease; }
+  .settings-appearance-trigger[aria-expanded="true"] .dropdown-chevron,
+  .settings-accent-trigger[aria-expanded="true"] .dropdown-chevron { transform: rotate(180deg); }
   .input-area { background: var(--input-bg); border-color: var(--input-border); }
   .mic-btn, .attach-btn { background: transparent; border-color: transparent; }
   .mic-btn:hover, .attach-btn:hover { background: var(--input-btn-hover-bg); }
@@ -4380,7 +4436,7 @@ body:not(.light-theme):not(.amoled-theme) { --input-bg: #262626; --input-border:
 body.amoled-theme { --input-bg: #1a1a1a; --input-border: rgba(255,255,255,.10); --input-border-focus: rgba(255,255,255,.30); --send-btn-disabled-bg: rgba(255,255,255,.14); --send-btn-disabled-border: transparent; }
 body.light-theme { --input-bg: #f2f2f2; --input-border: rgba(0,0,0,.10); --input-border-focus: rgba(0,0,0,.30); --send-btn-disabled-bg: rgba(0,0,0,.10); --send-btn-disabled-border: transparent; }
 
-/* Keep the shared desktop settings buttons in their original flat flex layout. */
+/* Keep the shared desktop settings buttons in their original flat layout; mobile-only extras stay hidden (declared above). */
 .settings-nav-group { display: contents; }
 .settings-profile-header, .settings-search-pill,
 .settings-appearance-trigger, .settings-accent-trigger,
@@ -4953,8 +5009,7 @@ body.light-theme { --input-bg: #f2f2f2; --input-border: rgba(0,0,0,.10); --input
   --dropdown-hover-bg: rgba(255,255,255,0.08);
 }
 
-/* Settings & modal surfaces */
-.settings-nav-group,
+/* Settings & modal surfaces (settings nav cards get their own mobile styling below) */
 .settings-pane section,
 .personalization-card,
 .settings-dropdown-compact,
@@ -4968,7 +5023,6 @@ body.light-theme { --input-bg: #f2f2f2; --input-border: rgba(0,0,0,.10); --input
 /* Input pill */
 .input-pill,
 .chat-input,
-.settings-search-pill input,
 input[type="text"], input[type="password"], input[type="email"] {
   background: #303030 !important;
   border: 1px solid #444444 !important;
@@ -5006,9 +5060,8 @@ input[type="text"], input[type="password"], input[type="email"] {
 /* ============================================================
    ChatGPT-style rounded dropdown menus (28px radius, charcoal)
    Applies to all dropdowns/popovers/menus consistently.
+   (Settings inline/accent options get their own mobile styling above.)
    ============================================================ */
-.settings-inline-options,
-.settings-accent-options,
 .profile-popover,
 .chat-menu-card,
 .chat-menu-popover,
