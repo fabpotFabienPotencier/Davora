@@ -3485,8 +3485,8 @@ export default function Davora() {
               <span className={`hamburger-wrap ${sidebarOpen ? 'is-open' : ''}`} style={{ display: 'inline-flex', transition: 'transform 0.3s ease', transform: sidebarOpen ? 'rotate(90deg)' : 'rotate(0deg)' }}>
                 {sidebarOpen ? <X size={32} /> : (
                 <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-                  <line x1="7" y1="16" x2="37" y2="16" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
-                  <line x1="7" y1="28" x2="25" y2="28" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
+                  <line x1="8" y1="16" x2="36" y2="16" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
+                  <line x1="8" y1="28" x2="36" y2="28" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
                 </svg>
               )}
               </span>

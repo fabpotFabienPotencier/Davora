@@ -5195,24 +5195,7 @@ button.toggle-sidebar-btn span { color: #FFFFFF !important; }
   }
 }
 
-/* Bare header icons — no circles, no capsule box (ChatGPT style) */
-button.icon-action-btn.toggle-sidebar-btn,
-button.toggle-sidebar-btn {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-}
-.header-chat-actions-capsule {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  width: auto;
-  padding: 0 4px;
-  gap: 10px;
-}
-.header-capsule-action-btn { color: #FFFFFF; }
-.temporary-chat-toggle { background: transparent; border: none; }
+/* Header menu button stays the dark circle; capsule keeps its pill. */
 
 /* User bubble: uniform soft radius like ChatGPT */
 .bubble-user {
