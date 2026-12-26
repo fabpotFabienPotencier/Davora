@@ -151,16 +151,18 @@ body {
   transition: background-color 0.3s, color 0.3s;
 }
 
-/* Toast Notifications */
+/* Toast Notifications — ChatGPT-style dark toast */
 .toast-notification {
   position: fixed;
   top: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(-20px);
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  padding: 8px 16px;
-  border-radius: 8px;
+  background: #2f2f2f;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  padding: 10px 18px;
+  border-radius: 14px;
   font-size: 0.9rem;
   font-weight: 500;
   z-index: 1000;
@@ -4996,10 +4998,11 @@ body.light-theme { --input-bg: #f2f2f2; --input-border: rgba(0,0,0,.10); --input
    Royal-purple brand accent preserved. No blue introduced.
    ============================================================ */
 :root {
+  --bg-primary: #212121;
   --bg-secondary: #303030;
-  --bg-sidebar: #0a0a0a;
+  --bg-sidebar: #171717;
   --text-secondary: #A0A0A0;
-  --border-color: #444444;
+  --border-color: #333333;
   --modal-bg: #303030;
   --input-bg: #303030;
   --user-bubble: #303030;
@@ -5175,3 +5178,60 @@ button.toggle-sidebar-btn span { color: #FFFFFF !important; }
     --header-nav-control-size: clamp(44px, 11vw, 48px);
   }
 }
+
+/* ============================================================
+   Full ChatGPT alignment pass
+   Desktop web: main #212121 / sidebar #171717 / surfaces #2f2f2f
+   Mobile app: true black backgrounds (like the ChatGPT app)
+   ============================================================ */
+:root { --header-bg: rgba(33, 33, 33, 0.9); }
+
+@media (max-width: 768px) {
+  :root {
+    --bg-primary: #000000;
+    --bg-sidebar: #000000;
+    --header-bg: rgba(0, 0, 0, 0.9);
+    --user-bubble: #2a2a2c;
+  }
+}
+
+/* Bare header icons — no circles, no capsule box (ChatGPT style) */
+button.icon-action-btn.toggle-sidebar-btn,
+button.toggle-sidebar-btn {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.header-chat-actions-capsule {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: auto;
+  padding: 0 4px;
+  gap: 10px;
+}
+.header-capsule-action-btn { color: #FFFFFF; }
+.temporary-chat-toggle { background: transparent; border: none; }
+
+/* User bubble: uniform soft radius like ChatGPT */
+.bubble-user {
+  border-radius: 22px !important;
+  border-bottom-right-radius: 22px !important;
+  padding: 10px 16px !important;
+}
+.row-user { max-width: 80%; }
+
+/* Welcome screen: no logo bubble, regular-weight greeting like ChatGPT */
+.welcome-screen h2 {
+  font-weight: 400;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+/* Sidebar items: flat rows, hover-only background (ChatGPT style) */
+.new-chat-btn { background: transparent; }
+.new-chat-btn:hover { background: rgba(255, 255, 255, 0.06); }
+
+/* Composer: single rounded pill */
+.chat-input-wrapper { border-radius: 28px; }

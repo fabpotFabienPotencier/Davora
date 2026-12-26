@@ -3491,11 +3491,7 @@ export default function Davora() {
               )}
               </span>
             </button>
-            {(!subscriptionPlan || subscriptionPlan.includes("Free")) ? (
-              <button className="header-upgrade-pill" onClick={() => setActiveModal("upgrade")} title="Upgrade plan">
-                Upgrade
-              </button>
-            ) : (
+            {(!subscriptionPlan || subscriptionPlan.includes("Free")) ? null : (
               <span className="header-plan-badge">
                 <ShieldCheck size={13} />
                 <span>{subscriptionPlan}</span>
@@ -3721,9 +3717,6 @@ export default function Davora() {
                 </div>
               ) : (
                 <>
-                  <div className="welcome-icon" style={{ marginBottom: '16px' }}>
-                    {logoUrl ? <img src={logoUrl} alt="Davora" style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: '50%' }} /> : <Bot size={64} strokeWidth={1.5} />}
-                  </div>
                   <h2 style={{ textAlign: 'center', transition: 'opacity 0.3s ease-in', marginBottom: '32px' }}>{greeting}</h2>
                   <div className="suggestion-chips">
                     {visibleSuggestions.map((s, idx) => (
